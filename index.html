@@ -104,6 +104,30 @@ section{padding:5.5rem 3rem;}
 .section-intro{text-align:center;color:var(--texto-suave);font-size:1rem;line-height:1.9;max-width:500px;margin:0 auto 3.2rem;}
 
 
+/* ── CAMPAÑA DE TEMPORADA (ej. Cápsula navideña) ── */
+:root{--pino:#3f5a46;}
+.campana{position:relative;overflow:hidden;background:var(--terracota);color:var(--crema-claro);text-align:center;padding:3.6rem 2rem 3.4rem;}
+.campana::before,.campana::after{content:'✦';position:absolute;color:var(--durazno);opacity:0.35;font-size:1.4rem;}
+.campana::before{top:1.6rem;left:12%;}
+.campana::after{bottom:1.8rem;right:13%;font-size:1.1rem;}
+.campana-chip{display:inline-block;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracota);background:var(--durazno);padding:0.4rem 1rem;margin-bottom:1.1rem;}
+.campana h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;color:var(--crema-claro);}
+.campana h2 em{font-family:var(--script);font-style:normal;font-size:1.45em;color:var(--durazno);display:inline-block;margin-left:0.1em;line-height:0.8;}
+.campana p.campana-texto{max-width:480px;margin:1rem auto 0;font-size:1rem;line-height:1.85;color:var(--crema);}
+.cuenta{margin:2rem auto 0;}
+.cuenta-label{font-size:0.74rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--rosa);margin-bottom:0.8rem;}
+.cuenta-boxes{display:flex;justify-content:center;gap:0.7rem;}
+.cuenta-box{background:var(--crema-claro);color:var(--terracota);min-width:78px;padding:0.75rem 0.5rem 0.6rem;border-radius:2px;}
+.cuenta-num{font-family:var(--serif);font-size:2.1rem;line-height:1;display:block;font-variant-numeric:tabular-nums;}
+.cuenta-unit{font-size:0.64rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--texto-suave);margin-top:0.35rem;display:block;}
+.cuenta-final{font-family:var(--script);font-size:3rem;color:var(--durazno);margin-top:1.2rem;}
+.campana .btn-campana{display:inline-block;margin-top:2rem;padding:0.85rem 2.4rem;background:var(--crema-claro);color:var(--terracota);text-decoration:none;font-size:0.8rem;letter-spacing:0.24em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.3s;}
+.campana .btn-campana:hover{background:var(--durazno);}
+.v-con-campana .hero{display:none;}
+#productos{scroll-margin-top:80px;}
+@media(max-width:600px){#productos{scroll-margin-top:110px;}}
+.badge.temporada{background:var(--pino);color:var(--crema-claro);border-color:var(--pino);}
+
 /* ── TARJETAS DE MODELO ── */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2.6rem 2rem;max-width:1060px;margin:0 auto;}
 .card{min-width:0;cursor:pointer;text-align:center;background:none;border:none;display:flex;flex-direction:column;align-items:center;outline:none;}
@@ -302,7 +326,12 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
   .card .precio{line-height:1.4;}
   .soon-card h3{font-size:2.2rem;}
   .soon-card p{font-size:0.8rem;line-height:1.6;}
-  .category-filters{gap:1.2rem;margin:0.4rem auto 2.2rem;}
+  .category-filters{gap:1.2rem;margin:0.4rem auto 2.2rem;flex-wrap:wrap;}
+  .campana{padding:2.6rem 1.1rem 2.6rem;}
+  .cuenta-boxes{gap:0.45rem;}
+  .cuenta-box{min-width:0;flex:1;max-width:76px;padding:0.6rem 0.2rem 0.5rem;}
+  .cuenta-num{font-size:1.7rem;}
+  .cuenta-unit{font-size:0.56rem;letter-spacing:0.12em;}
   .category-filter{font-size:0.74rem;letter-spacing:0.14em;}
   .detalle{padding:0;align-items:flex-end;}
   .detalle-panel{max-height:94vh;border-radius:14px 14px 0 0;max-width:100%;}
@@ -350,6 +379,23 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
 <main>
 <!-- ═══ CATÁLOGO ═══ -->
 <div class="view" id="v-catalogo">
+  <section class="campana" id="campana" hidden>
+    <span class="campana-chip" id="camp-chip"></span>
+    <h2 id="camp-titulo"></h2>
+    <p class="campana-texto" id="camp-texto"></p>
+    <div class="cuenta" id="camp-cuenta" hidden>
+      <p class="cuenta-label" id="camp-cuenta-label"></p>
+      <div class="cuenta-boxes">
+        <div class="cuenta-box"><span class="cuenta-num" id="cd-d">0</span><span class="cuenta-unit">días</span></div>
+        <div class="cuenta-box"><span class="cuenta-num" id="cd-h">0</span><span class="cuenta-unit">horas</span></div>
+        <div class="cuenta-box"><span class="cuenta-num" id="cd-m">0</span><span class="cuenta-unit">min</span></div>
+        <div class="cuenta-box"><span class="cuenta-num" id="cd-s">0</span><span class="cuenta-unit">seg</span></div>
+      </div>
+    </div>
+    <p class="cuenta-final" id="camp-final" hidden></p>
+    <button class="btn-campana" id="camp-boton"></button>
+  </section>
+
   <section class="hero">
     <div class="hero-glow"></div>
     <h1><span id="c-hero-titulo"></span><span class="script" id="c-hero-destacado"></span></h1>
@@ -361,6 +407,7 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
     <h2 class="section-title" id="c-cat-titulo"></h2>
     <div class="category-filters" role="tablist">
       <button class="category-filter active" data-filter="todos">Todos</button>
+      <button class="category-filter" data-filter="temporada" id="filtro-temporada" hidden>Temporada</button>
       <button class="category-filter" data-filter="veladores">Veladores</button>
       <button class="category-filter" data-filter="decoracion">Decoración</button>
     </div>
@@ -470,6 +517,7 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
 let WHATSAPP = '5492944801830';
 let productos = [];
 let filtroActual = 'todos';
+let campana = {};
 let actual = null;   // { p, ci, fi } producto, color y foto que se están mostrando
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -503,6 +551,7 @@ function cardHTML(p, contexto) {
   const portada = fotoPortada(p);
   let badge = '';
   if (!hayStock(p)) badge = '<span class="badge sin-stock">Sin stock</span>';
+  else if (p.categoria === 'temporada') badge = `<span class="badge temporada">${esc(campana.etiquetaProductos || 'Edición limitada')}</span>`;
   else if (p.nuevo) badge = '<span class="badge nuevo">Nuevo</span>';
   const swatches = p.colores.map(c =>
     `<span class="sw${c.stock === false ? ' no-stock' : ''}" style="background:${esc(c.hex || '#eee')}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}"></span>`
@@ -515,7 +564,7 @@ function cardHTML(p, contexto) {
     <div class="card-body">
       <h3>${esc(p.nombre)}</h3>
       <p class="precio">${precioCard(p)}</p>
-      <div class="swatches" aria-label="Colores disponibles">${swatches}</div>
+      ${(p.colores.length > 1 || p.categoria === 'veladores') ? `<div class="swatches" aria-label="Colores disponibles">${swatches}</div>` : ''}
       <span class="ver">Ver detalle</span>
     </div>
   </article>`;
@@ -530,7 +579,10 @@ const soonCard = `<div class="soon-card" data-cat="decoracion">
 
 function renderProductos() {
   const grid = document.getElementById('productos-grid');
-  const lista = productos.filter(p => filtroActual === 'todos' || p.categoria === filtroActual);
+  const lista = productos.filter(p => filtroActual === 'todos' || p.categoria === filtroActual)
+    .sort((a, b) => (b.categoria === 'temporada') - (a.categoria === 'temporada'));
+  const hayTemporada = productos.some(p => p.categoria === 'temporada');
+  document.getElementById('filtro-temporada').hidden = !hayTemporada;
   let html = lista.map(p => cardHTML(p, 'grid')).join('');
   const hayDeco = productos.some(p => p.categoria === 'decoracion');
   if (!hayDeco && (filtroActual === 'todos' || filtroActual === 'decoracion')) html += soonCard;
@@ -555,11 +607,12 @@ document.addEventListener('keydown', e => {
 
 // ── Detalle desplegable ──
 function tituloDe(p, c) {
-  return `Velador ${p.nombre} ${c.nombre}`;
+  if (p.categoria === 'veladores') return `Velador ${p.nombre} ${c.nombre}`;
+  return p.colores.length > 1 ? `${p.nombre} ${c.nombre}` : p.nombre;
 }
 function mensajeWhatsApp(p, c) {
   const que = p.categoria === 'veladores' ? 'el velador ' : 'el ';
-  const nombre = `${p.nombre} ${c.nombre}`;
+  const nombre = (p.categoria === 'veladores' || p.colores.length > 1) ? `${p.nombre} ${c.nombre}` : p.nombre;
   return `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola! Me interesa ${que}${nombre} de LUMUS`);
 }
 
@@ -590,7 +643,7 @@ function abrirDetalle(id, pushHistory) {
       </div>` : ''}
       <p class="product-desc" id="det-desc"></p>
       ${(p.caracteristicas || []).filter(Boolean).length ? `<ul class="product-features">${p.caracteristicas.filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-      <div class="product-detail">
+      ${(p.material || p.portaFoco || p.alto || p.ancho) ? `<div class="product-detail">
         <p class="product-detail-title">Descripción del artículo</p>
         ${p.material ? `<div class="detail-row"><span><strong>Material:</strong> ${esc(p.material)}</span></div>` : ''}
         ${p.portaFoco ? `<div class="detail-row"><span><strong>Porta foco:</strong> ${esc(p.portaFoco)}</span></div>` : ''}
@@ -598,7 +651,7 @@ function abrirDetalle(id, pushHistory) {
           <thead><tr><th>Alto</th><th>Ancho</th></tr></thead>
           <tbody><tr><td>${esc(p.alto || '—')}</td><td>${esc(p.ancho || '—')}</td></tr></tbody>
         </table>` : ''}
-      </div>
+      </div>` : ''}
       <div class="product-footer">
         <div class="product-price" id="det-price"></div>
         <a class="btn-consult" id="det-consult" target="_blank" rel="noopener">Consultar</a>
@@ -721,7 +774,7 @@ document.querySelectorAll('.buy-tab').forEach(b => b.addEventListener('click', (
 
 // ── Textos de las secciones (data/contenido.json, editable desde /admin) ──
 const $ = id => document.getElementById(id);
-const setTxt = (id, t) => { const el = $(id); if (el) el.textContent = t || ''; };
+const setTxt = (id, t) => { const el = $(id); if (el) el.textContent = (t === 0 ? '0' : (t || '')); };
 const tituloHTML = (t, d) => esc(t || '') + (d ? ` <em>${esc(d)}</em>` : '');
 function renderContenido(c) {
   const ini = c.inicio || {}, cat = c.catalogo || {}, info = c.info || {}, com = c.comprar || {}, ese = c.esencia || {}, con = c.contacto || {};
@@ -759,6 +812,44 @@ function renderContenido(c) {
   if (con.ubicacion) setTxt('c-ubicacion', con.ubicacion);
 }
 fetch('data/contenido.json', { cache: 'no-cache' }).then(r => r.json()).then(renderContenido).catch(() => {});
+
+// ── Campaña de temporada (data/campana.json, editable desde /admin) ──
+let relojCampana = null;
+function renderCampana(c) {
+  campana = c || {};
+  const sec = $('campana');
+  const activa = !!campana.activa;
+  sec.hidden = !activa;
+  $('v-catalogo').classList.toggle('v-con-campana', activa);
+  $('filtro-temporada').textContent = campana.nombreColeccion || 'Temporada';
+  if (productos.length) renderProductos();
+  if (!activa) return;
+  setTxt('camp-chip', campana.etiqueta); $('camp-chip').hidden = !campana.etiqueta;
+  $('camp-titulo').innerHTML = tituloHTML(campana.titulo, campana.tituloDestacado);
+  setTxt('camp-texto', campana.texto);
+  setTxt('camp-boton', campana.boton || 'Ver la colección');
+  setTxt('camp-cuenta-label', campana.textoCuenta);
+  clearInterval(relojCampana);
+  const objetivo = campana.fecha ? new Date(String(campana.fecha).length <= 16 ? campana.fecha + ':00-03:00' : campana.fecha) : null;
+  const tick = () => {
+    const falta = objetivo ? objetivo - Date.now() : -1;
+    const mostrar = campana.mostrarCuenta !== false && objetivo && !isNaN(objetivo);
+    $('camp-cuenta').hidden = !mostrar || falta <= 0;
+    $('camp-final').hidden = !mostrar || falta > 0 || !campana.textoFinal;
+    if (mostrar && falta <= 0) { setTxt('camp-final', campana.textoFinal); clearInterval(relojCampana); return; }
+    if (!mostrar) return;
+    const t = Math.floor(falta / 1000);
+    setTxt('cd-d', Math.floor(t / 86400)); setTxt('cd-h', Math.floor(t % 86400 / 3600));
+    setTxt('cd-m', Math.floor(t % 3600 / 60)); setTxt('cd-s', t % 60);
+  };
+  tick(); relojCampana = setInterval(tick, 1000);
+}
+document.getElementById('camp-boton').addEventListener('click', () => {
+  const b = document.getElementById('filtro-temporada');
+  if (!b.hidden) b.click();
+  document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+});
+fetch('data/campana.json', { cache: 'no-cache' }).then(r => r.json()).then(renderCampana).catch(() => {});
 document.getElementById('detalle').addEventListener('click', e => { if (e.target.id === 'detalle') cerrarDetalle(); });
 
 // ── Lightbox ──

@@ -38,6 +38,7 @@ collections:
                 options:
                   - { label: Veladores, value: veladores }
                   - { label: Decoración, value: decoracion }
+                  - { label: "Colección de temporada (ej. Navidad)", value: temporada }
               - { label: "Mostrar en la página", name: visible, widget: boolean, default: true, hint: "Apagalo para ocultar el producto sin borrarlo" }
               - { label: "Etiqueta «Nuevo»", name: nuevo, widget: boolean, default: false }
               - { label: "Descripción", name: descripcion, widget: text, required: false, hint: "Terminala con: Velador de mesa impreso en 3D." }
@@ -74,6 +75,23 @@ collections:
     editor:
       preview: false
     files:
+      - name: campana
+        label: "Campaña de temporada (cápsula navideña y cuenta regresiva)"
+        file: data/campana.json
+        format: json
+        fields:
+          - { label: "Mostrar la campaña en la página", name: activa, widget: boolean, default: false, hint: "Apagalo cuando termine la temporada" }
+          - { label: "Nombre del filtro en el catálogo", name: nombreColeccion, widget: string, hint: "Ej: Navidad" }
+          - { label: "Etiqueta de arriba", name: etiqueta, widget: string, required: false, hint: "Ej: Nuevo · Edición limitada" }
+          - { label: "Título", name: titulo, widget: string }
+          - { label: "Título destacado (letra manuscrita)", name: tituloDestacado, widget: string, required: false }
+          - { label: "Texto", name: texto, widget: text, required: false }
+          - { label: "Etiqueta sobre las fotos de los productos", name: etiquetaProductos, widget: string, required: false, hint: "Ej: Edición limitada" }
+          - { label: "Mostrar cuenta regresiva", name: mostrarCuenta, widget: boolean, default: true }
+          - { label: "Texto de la cuenta regresiva", name: textoCuenta, widget: string, required: false }
+          - { label: "Fecha y hora de la cuenta regresiva", name: fecha, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm", picker_utc: false }
+          - { label: "Texto cuando llega la fecha", name: textoFinal, widget: string, required: false, hint: "Ej: ¡Feliz Navidad!" }
+          - { label: "Texto del botón", name: boton, widget: string }
       - name: contenido
         label: Secciones (Catálogo, Información, Cómo comprar, Nuestra esencia, Contacto)
         file: data/contenido.json
