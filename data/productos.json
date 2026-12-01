@@ -137,6 +137,37 @@
       "portaFoco": "Incluye 3 velas led",
       "nuevo": false,
       "ancho": "9 cm"
+    },
+    {
+      "alto": "17cm (pino), 12,5 cm (florero)",
+      "material": "Arbolito y Florero: PLA, plástico biodegradable de origen vegetal, utilizado para impresión en 3D. Bandeja de bambú. Vela de cera de soja aromatizada, en vaso de vidrio.",
+      "nombre": "Bandeja navideña",
+      "descripcion": "Bandeja de madera que incluye un arbolito LED impreso en 3d, vela aromática en vaso de vidrio y florero decorativo. \nIdeal para recibidores, mesas ratonas y rincones especiales.",
+      "colores": [
+        {
+          "hex": "#4a6b4f",
+          "stock": true,
+          "nombre": "Pinito verde y florero blanco",
+          "hex2": "#a8322d"
+        },
+        {
+          "hex": "#a8322d",
+          "stock": true,
+          "nombre": "Pinito rojo y florero blanco",
+          "hex2": "#f6f1ea"
+        },
+        {
+          "hex": "#4a6b4f",
+          "stock": true,
+          "nombre": "Pinito verde y florero rojo",
+          "hex2": "#a8322d"
+        }
+      ],
+      "visible": true,
+      "categoria": "temporada",
+      "portaFoco": "",
+      "nuevo": false,
+      "ancho": "24cm x 13 (bandeja)"
     }
   ]
 }
