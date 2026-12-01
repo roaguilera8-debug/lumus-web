@@ -1,10 +1,10 @@
 {
-  "activa": false,
+  "activa": true,
   "nombreColeccion": "Navidad",
   "etiqueta": "Nuevo · Edición limitada",
   "titulo": "Cápsula",
   "tituloDestacado": "navideña",
-  "texto": "Piezas pensadas para iluminar tus fiestas. Disponibles por tiempo limitado, hasta agotar stock.",
+  "texto": "Piezas pensadas para iluminar tus fiestas. Disponibles por tiempo limitado, hacé tu pedido con tiempo.",
   "etiquetaProductos": "Edición limitada",
   "mostrarCuenta": true,
   "textoCuenta": "Faltan para Navidad",
