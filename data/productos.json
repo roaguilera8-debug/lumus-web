@@ -114,6 +114,29 @@
       "portaFoco": "E27. Incluye foco cálido estándar 5,5 W.",
       "nuevo": true,
       "ancho": "9 cm"
+    },
+    {
+      "alto": "15cm / 17cm / 19cm",
+      "material": "PLA, plástico biodegradable de origen vegetal, utilizado para impresión en 3D.",
+      "nombre": "Set arbolitos navideños",
+      "descripcion": "Set de tres arbolitos navideños impresos en 3d, en diferentes tamaños. Con iluminación LED cálida. \nIdeal para decorar estanterías, muebles o armar tu mesa navideña de una manera original.",
+      "colores": [
+        {
+          "hex": "#29743c",
+          "stock": true,
+          "nombre": "verde oscuro"
+        },
+        {
+          "hex": "#c23d0b",
+          "stock": true,
+          "nombre": "rojo"
+        }
+      ],
+      "visible": true,
+      "categoria": "temporada",
+      "portaFoco": "Incluye 3 velas led",
+      "nuevo": false,
+      "ancho": "9 cm"
     }
   ]
 }
