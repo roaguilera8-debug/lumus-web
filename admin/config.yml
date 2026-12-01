@@ -60,6 +60,7 @@ collections:
                 fields:
                   - { label: "Nombre del color", name: nombre, widget: string, hint: "Ej: Lila" }
                   - { label: "Color (muestra)", name: hex, widget: color, default: "#f6f1ea" }
+                  - { label: "Segundo color (opcional)", name: hex2, widget: color, required: false, hint: "Solo para productos de dos piezas: el circulito se parte a la mitad. Dejalo vacío en los veladores" }
                   - { label: "Precio (sin puntos)", name: precio, widget: number, value_type: int, required: false, hint: "Ej: 28000. Si lo dejás vacío dice «precio a consultar»" }
                   - { label: "Hay stock", name: stock, widget: boolean, default: true }
                   - { label: "Descripción para este color (opcional)", name: descripcion, widget: text, required: false, hint: "Si la dejás vacía, se usa la descripción general del modelo" }

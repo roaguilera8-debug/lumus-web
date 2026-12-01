@@ -543,6 +543,11 @@ const fmt = n => Number(n).toLocaleString('es-AR');
 const tienePrecio = c => c && c.precio !== null && c.precio !== undefined && c.precio !== '' && Number(c.precio) > 0;
 const fotosDe = c => (c && Array.isArray(c.fotos) ? c.fotos.filter(Boolean).map(f => String(f).replace(/^\//, '')) : []);
 const hayStock = p => p.colores.some(c => c.stock !== false);
+// Circulito de color: entero, o partido a la mitad si tiene un segundo color
+const fondoColor = c => {
+  const h1 = esc(c.hex || '#eee');
+  return c.hex2 ? `linear-gradient(90deg, ${h1} 50%, ${esc(c.hex2)} 50%)` : h1;
+};
 
 function colorInicial(p) {
   const i = p.colores.findIndex(c => c.stock !== false && fotosDe(c).length);
@@ -571,7 +576,7 @@ function cardHTML(p, contexto) {
   else if (p.categoria === 'temporada') badge = `<span class="badge temporada">${esc(campana.etiquetaProductos || 'Edición limitada')}</span>`;
   else if (p.nuevo) badge = '<span class="badge nuevo">Nuevo</span>';
   const swatches = p.colores.map(c =>
-    `<span class="sw${c.stock === false ? ' no-stock' : ''}" style="background:${esc(c.hex || '#eee')}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}"></span>`
+    `<span class="sw${c.stock === false ? ' no-stock' : ''}" style="background:${fondoColor(c)}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}"></span>`
   ).join('');
   return `<article class="card" tabindex="0" role="button" data-id="${p.id}" data-cat="${esc(p.categoria)}" aria-label="Ver detalle de ${esc(p.nombre)}">
     <div class="card-foto${hayStock(p) ? '' : ' sin-stock'}">
@@ -625,11 +630,11 @@ document.addEventListener('keydown', e => {
 // ── Detalle desplegable ──
 function tituloDe(p, c) {
   if (p.categoria === 'veladores') return `Velador ${p.nombre} ${c.nombre}`;
-  return p.colores.length > 1 ? `${p.nombre} ${c.nombre}` : p.nombre;
+  return p.colores.length > 1 ? `${p.nombre} · ${c.nombre}` : p.nombre;
 }
 function mensajeWhatsApp(p, c) {
   const que = p.categoria === 'veladores' ? 'el velador ' : 'el ';
-  const nombre = (p.categoria === 'veladores' || p.colores.length > 1) ? `${p.nombre} ${c.nombre}` : p.nombre;
+  const nombre = p.categoria === 'veladores' ? `${p.nombre} ${c.nombre}` : (p.colores.length > 1 ? `${p.nombre} (${c.nombre})` : p.nombre);
   return `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola! Me interesa ${que}${nombre} de LUMUS`);
 }
 
@@ -655,7 +660,7 @@ function abrirDetalle(id, pushHistory) {
       <h3 class="product-name" id="det-title"></h3>
       ${variosColores ? `<div class="color-selector">
         <span class="color-selector-label">Color</span>
-        ${p.colores.map((c, i) => `<button class="color-swatch${c.stock === false ? ' no-stock' : ''}" data-color="${i}" style="background:${esc(c.hex || '#eee')}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}" aria-label="Color ${esc(c.nombre)}${c.stock === false ? ', sin stock' : ''}"></button>`).join('')}
+        ${p.colores.map((c, i) => `<button class="color-swatch${c.stock === false ? ' no-stock' : ''}" data-color="${i}" style="background:${fondoColor(c)}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}" aria-label="Color ${esc(c.nombre)}${c.stock === false ? ', sin stock' : ''}"></button>`).join('')}
         <span class="color-swatch-name" id="det-color-name"></span>
       </div>` : ''}
       <p class="product-desc" id="det-desc"></p>
