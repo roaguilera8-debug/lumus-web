@@ -106,13 +106,25 @@ section{padding:5.5rem 3rem;}
 
 /* ── CAMPAÑA DE TEMPORADA (ej. Cápsula navideña) ── */
 :root{--pino:#3f5a46;}
-.campana{position:relative;overflow:hidden;background:var(--terracota);color:var(--crema-claro);text-align:center;padding:3.6rem 2rem 3.4rem;}
-.campana::before,.campana::after{content:'✦';position:absolute;color:var(--durazno);opacity:0.35;font-size:1.4rem;}
-.campana::before{top:1.6rem;left:12%;}
-.campana::after{bottom:1.8rem;right:13%;font-size:1.1rem;}
-.campana-chip{display:inline-block;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracota);background:var(--durazno);padding:0.4rem 1rem;margin-bottom:1.1rem;}
-.campana h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;color:var(--crema-claro);}
-.campana h2 em{font-family:var(--script);font-style:normal;font-size:1.45em;color:var(--durazno);display:inline-block;margin-left:0.1em;line-height:0.8;}
+.campana{position:relative;overflow:hidden;isolation:isolate;background:var(--terracota);color:var(--crema-claro);text-align:center;padding:3.4rem 2rem 3.4rem;}
+.destellos{position:absolute;inset:0;z-index:-1;pointer-events:none;}
+.destello{position:absolute;color:var(--rosa);opacity:0.42;transform:translate(-50%,-50%);}
+.destello svg{display:block;width:100%;height:100%;}
+@keyframes titila{0%,100%{opacity:0.42}50%{opacity:0.16}}
+.destello.t{animation:titila 4.5s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce){.destello.t{animation:none;}}
+.campana-chip{display:inline-block;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracota);background:var(--durazno);padding:0.4rem 1rem;margin-bottom:1.7rem;}
+/* Sello con borde ondulado */
+.sello{--onda:8px;position:relative;isolation:isolate;display:inline-block;background:var(--crema);color:var(--terracota);padding:1.5rem 2.4rem 1.25rem;margin:var(--onda);}
+.sello::before{content:'';position:absolute;inset:calc(-1 * var(--onda) + 1px);z-index:-1;border-radius:var(--onda);background:
+  radial-gradient(circle at 50% 50%,var(--crema) 62%,transparent 64%) top/calc(2.4 * var(--onda)) calc(2 * var(--onda)) round no-repeat,
+  radial-gradient(circle at 50% 50%,var(--crema) 62%,transparent 64%) bottom/calc(2.4 * var(--onda)) calc(2 * var(--onda)) round no-repeat,
+  radial-gradient(circle at 50% 50%,var(--crema) 62%,transparent 64%) left/calc(2 * var(--onda)) calc(2.4 * var(--onda)) no-repeat round,
+  radial-gradient(circle at 50% 50%,var(--crema) 62%,transparent 64%) right/calc(2 * var(--onda)) calc(2.4 * var(--onda)) no-repeat round;}
+.sello::after{content:'';position:absolute;inset:9px;border:1.5px dashed rgba(151,67,41,0.38);pointer-events:none;}
+.sello h2{margin:0;line-height:1;}
+.sello-top{display:block;text-transform:uppercase;font-family:var(--logo);font-weight:500;font-size:clamp(2.3rem,5.2vw,3.3rem);letter-spacing:0.42em;padding-left:0.42em;color:var(--terracota);}
+.sello-script{display:block;font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,5.5vw,3.3rem);line-height:1;margin-top:0.2rem;color:var(--terracota);}
 .campana p.campana-texto{max-width:480px;margin:1rem auto 0;font-size:1rem;line-height:1.85;color:var(--crema);}
 .cuenta{margin:2rem auto 0;}
 .cuenta-label{font-size:0.74rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--rosa);margin-bottom:0.8rem;}
@@ -327,7 +339,11 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
   .soon-card h3{font-size:2.2rem;}
   .soon-card p{font-size:0.8rem;line-height:1.6;}
   .category-filters{gap:1.2rem;margin:0.4rem auto 2.2rem;flex-wrap:wrap;}
-  .campana{padding:2.6rem 1.1rem 2.6rem;}
+  .campana{padding:2.4rem 1.1rem 2.6rem;}
+  .sello{--onda:6px;padding:1.15rem 1.2rem 1rem;}
+  .sello::after{inset:7px;}
+  .sello-top{font-size:1.85rem;letter-spacing:0.3em;padding-left:0.3em;}
+  .sello-script{font-size:2.3rem;}
   .cuenta-boxes{gap:0.45rem;}
   .cuenta-box{min-width:0;flex:1;max-width:76px;padding:0.6rem 0.2rem 0.5rem;}
   .cuenta-num{font-size:1.7rem;}
@@ -380,8 +396,9 @@ footer{text-align:center;padding:2.8rem 2rem;font-size:0.84rem;letter-spacing:0.
 <!-- ═══ CATÁLOGO ═══ -->
 <div class="view" id="v-catalogo">
   <section class="campana" id="campana" hidden>
+    <div class="destellos" id="destellos" aria-hidden="true"></div>
     <span class="campana-chip" id="camp-chip"></span>
-    <h2 id="camp-titulo"></h2>
+    <div><div class="sello"><h2><span class="sello-top" id="camp-titulo"></span><span class="sello-script" id="camp-destacado"></span></h2></div></div>
     <p class="campana-texto" id="camp-texto"></p>
     <div class="cuenta" id="camp-cuenta" hidden>
       <p class="cuenta-label" id="camp-cuenta-label"></p>
@@ -815,6 +832,17 @@ fetch('data/contenido.json', { cache: 'no-cache' }).then(r => r.json()).then(ren
 
 // ── Campaña de temporada (data/campana.json, editable desde /admin) ──
 let relojCampana = null;
+// Destellos sutiles de fondo: [izquierda %, arriba %, tamaño px, titila]
+const DESTELLOS = [[4,14,58,0],[9,3,22,1],[13,27,26,0],[84,9,62,1],[93,26,24,0],[96,4,18,0],[91,58,20,1],[87,73,46,0],[97,80,22,1],
+  [6,66,46,1],[12,80,18,0],[22,92,30,0],[52,95,40,1],[60,86,20,0],[76,96,28,0],[34,8,16,1],[66,12,14,0]];
+function dibujarDestellos() {
+  const capa = document.getElementById('destellos');
+  if (capa.childElementCount) return;
+  const svg = '<svg viewBox="-50 -50 100 100"><path d="M0-50C0.5-5 5-0.5 50 0C5 0.5 0.5 5 0 50C-0.5 5-5 0.5-50 0C-5-0.5-0.5-5 0-50Z" fill="currentColor"/>'
+    + '<path d="M-20-20L20 20M20-20L-20 20" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/></svg>';
+  capa.innerHTML = DESTELLOS.map(([x, y, t, a]) =>
+    `<span class="destello${a ? ' t' : ''}" style="left:${x}%;top:${y}%;width:${t}px;height:${t}px;${a ? `animation-delay:${(x % 5) * 0.8}s;` : ''}">${svg}</span>`).join('');
+}
 function renderCampana(c) {
   campana = c || {};
   const sec = $('campana');
@@ -825,7 +853,9 @@ function renderCampana(c) {
   if (productos.length) renderProductos();
   if (!activa) return;
   setTxt('camp-chip', campana.etiqueta); $('camp-chip').hidden = !campana.etiqueta;
-  $('camp-titulo').innerHTML = tituloHTML(campana.titulo, campana.tituloDestacado);
+  setTxt('camp-titulo', campana.titulo); setTxt('camp-destacado', campana.tituloDestacado);
+  $('camp-destacado').hidden = !campana.tituloDestacado;
+  dibujarDestellos();
   setTxt('camp-texto', campana.texto);
   setTxt('camp-boton', campana.boton || 'Ver la colección');
   setTxt('camp-cuenta-label', campana.textoCuenta);
