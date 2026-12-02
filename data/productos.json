@@ -119,17 +119,32 @@
       "alto": "15cm / 17cm / 19cm",
       "material": "PLA, plástico biodegradable de origen vegetal, utilizado para impresión en 3D.",
       "nombre": "Set arbolitos navideños",
+      "caracteristicas": [
+        "IMPORTANTE: solo utilizar velitas led para el pinito."
+      ],
       "descripcion": "Set de tres arbolitos navideños impresos en 3d, en diferentes tamaños. Con iluminación LED cálida. \nIdeal para decorar estanterías, muebles o armar tu mesa navideña de una manera original.",
       "colores": [
         {
           "hex": "#29743c",
           "stock": true,
-          "nombre": "verde oscuro"
+          "nombre": "verde oscuro",
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-02-at-15.57.04.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.56.17.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-16.04.07.jpeg"
+          ],
+          "precio": 24000
         },
         {
           "hex": "#c23d0b",
           "stock": true,
-          "nombre": "rojo"
+          "nombre": "rojo",
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-02-at-15.59.38.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.59.05.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-16.04.44.jpeg"
+          ],
+          "precio": 24000
         }
       ],
       "visible": true,
@@ -142,25 +157,36 @@
       "alto": "17cm (pino), 12,5 cm (florero)",
       "material": "Arbolito y Florero: PLA, plástico biodegradable de origen vegetal, utilizado para impresión en 3D. Bandeja de bambú. Vela de cera de soja aromatizada, en vaso de vidrio.",
       "nombre": "Bandeja navideña",
-      "descripcion": "Bandeja de madera que incluye un arbolito LED impreso en 3d, vela aromática en vaso de vidrio y florero decorativo. \nIdeal para recibidores, mesas ratonas y rincones especiales.",
+      "caracteristicas": [
+        "IMPORTANTE: solo utilizar velitas led para el pinito. No incluye ramitas del florero."
+      ],
+      "descripcion": "Bandeja de bambú que incluye un arbolito LED impreso en 3d con su velita led, vela aromática en vaso de vidrio y florero decorativo. \nIdeal para recibidores, mesas ratonas y rincones especiales.",
       "colores": [
         {
           "hex": "#4a6b4f",
           "stock": true,
-          "nombre": "Pinito verde y florero blanco",
-          "hex2": "#a8322d"
+          "nombre": "Pinito verde y florero rojo",
+          "hex2": "#a8322d",
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.50.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.50-1-.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.49.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.49-1-.jpeg"
+          ],
+          "precio": 42000
         },
         {
           "hex": "#a8322d",
           "stock": true,
-          "nombre": "Pinito rojo y florero blanco",
-          "hex2": "#f6f1ea"
-        },
-        {
-          "hex": "#4a6b4f",
-          "stock": true,
-          "nombre": "Pinito verde y florero rojo",
-          "hex2": "#a8322d"
+          "nombre": "Pinito rojo y florero rojo",
+          "hex2": "#a8322d",
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.50-3-.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.50-2-.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.48-2-.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-15.18.48-1-.jpeg"
+          ],
+          "precio": 42000
         }
       ],
       "visible": true,
@@ -168,6 +194,33 @@
       "portaFoco": "",
       "nuevo": false,
       "ancho": "24cm x 13 (bandeja)"
+    },
+    {
+      "alto": "8,4 cm",
+      "material": "Cera vegetal de soja con fragancia de vainilla",
+      "nombre": "Vela aromática ",
+      "caracteristicas": [
+        "IMPORTANTE: encender alejada de objetos susceptibles de incendiarse. No dejarla prendida sin vigilancia."
+      ],
+      "descripcion": "Vela aromática en vaso de vidrio edición navideña. Aroma a vainilla. Ideal para crear ambientes cálidos y acogedores.",
+      "colores": [
+        {
+          "hex": "#f3e5d4",
+          "stock": true,
+          "nombre": "cera",
+          "precio": 15000,
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-02-at-16.23.29.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-16.23.57.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-16.26.04.jpeg"
+          ]
+        }
+      ],
+      "visible": true,
+      "categoria": "temporada",
+      "portaFoco": "",
+      "nuevo": false,
+      "ancho": "7,3 cm"
     }
   ]
 }
