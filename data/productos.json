@@ -130,6 +130,8 @@
           "nombre": "verde oscuro",
           "fotos": [
             "/fotos/whatsapp-image-2026-12-02-at-15.57.04.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-17.18.29.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-17.18.59.jpeg",
             "/fotos/whatsapp-image-2026-12-02-at-15.56.17.jpeg",
             "/fotos/whatsapp-image-2026-12-02-at-16.04.07.jpeg"
           ],
@@ -141,10 +143,16 @@
           "nombre": "rojo",
           "fotos": [
             "/fotos/whatsapp-image-2026-12-02-at-15.59.38.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-17.18.03.jpeg",
+            "/fotos/whatsapp-image-2026-12-02-at-17.17.32.jpeg",
             "/fotos/whatsapp-image-2026-12-02-at-15.59.05.jpeg",
             "/fotos/whatsapp-image-2026-12-02-at-16.04.44.jpeg"
           ],
           "precio": 24000
+        },
+        {
+          "hex": "#f6f1ea",
+          "stock": true
         }
       ],
       "visible": true,
