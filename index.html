@@ -221,6 +221,12 @@ section{padding:5.5rem 3rem;}
 .color-swatch.active{box-shadow:0 0 0 2.5px var(--blanco),0 0 0 4px var(--terracota);}
 .color-swatch.no-stock{opacity:0.45;}
 .color-swatch.no-stock::after{content:'';position:absolute;left:50%;top:50%;width:120%;height:1px;background:var(--texto-suave);transform:translate(-50%,-50%) rotate(-45deg);}
+.size-selector{display:flex;align-items:center;gap:0.5rem;margin:-0.3rem 0 1.2rem;flex-wrap:wrap;}
+.size-btn{font-family:var(--sans);font-size:0.82rem;letter-spacing:0.08em;color:var(--terracota);background:var(--blanco);border:0.5px solid var(--rosa);padding:0.45rem 0.95rem;cursor:pointer;transition:background 0.25s,color 0.25s,border-color 0.25s;border-radius:1px;}
+.size-btn:hover{border-color:var(--terracota);}
+.size-btn.active{background:var(--terracota);color:var(--crema-claro);border-color:var(--terracota);}
+.size-btn.no-stock{opacity:0.45;text-decoration:line-through;}
+.card .tamanos-txt{font-size:0.74rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--texto-suave);margin-top:0.25rem;}
 .color-swatch-name{font-size:0.88rem;color:var(--violeta);font-style:italic;letter-spacing:0.04em;}
 .product-desc{font-size:0.96rem;color:var(--texto-suave);line-height:1.85;margin-bottom:1.2rem;}
 .product-features{list-style:none;margin-bottom:1.4rem;}
@@ -543,6 +549,9 @@ const fmt = n => Number(n).toLocaleString('es-AR');
 const tienePrecio = c => c && c.precio !== null && c.precio !== undefined && c.precio !== '' && Number(c.precio) > 0;
 const fotosDe = c => (c && Array.isArray(c.fotos) ? c.fotos.filter(Boolean).map(f => String(f).replace(/^\//, '')) : []);
 const hayStock = p => p.colores.some(c => c.stock !== false);
+// Tamaños opcionales (ej. Pequeño / Mediano / Grande), cada uno con medidas y precio
+const tamanosDe = p => (Array.isArray(p.tamanos) ? p.tamanos.filter(t => t && t.nombre) : []);
+const tamanoInicial = p => { const ts = tamanosDe(p); const i = ts.findIndex(t => t.stock !== false); return ts.length ? (i >= 0 ? i : 0) : -1; };
 // Circulito de color: entero, o partido a la mitad si tiene un segundo color
 const fondoColor = c => {
   const h1 = esc(c.hex || '#eee');
@@ -563,6 +572,8 @@ function fotoPortada(p) {
 }
 function precioCard(p) {
   const c = p.colores[colorInicial(p)];
+  const t = tamanosDe(p)[tamanoInicial(p)];
+  if (t && tienePrecio(t)) return '<b>$' + fmt(t.precio) + '</b>' + (t.nombre ? ` · ${esc(t.nombre)}` : '');
   return tienePrecio(c) ? '<b>$' + fmt(c.precio) + '</b>' : 'Consultá el precio';
 }
 const placeholder = (txt = 'Fotos próximamente') =>
@@ -587,6 +598,7 @@ function cardHTML(p, contexto) {
       <h3>${esc(p.nombre)}</h3>
       <p class="precio">${precioCard(p)}</p>
       ${(p.colores.length > 1 || p.categoria === 'veladores') ? `<div class="swatches" aria-label="Colores disponibles">${swatches}</div>` : ''}
+      ${tamanosDe(p).length > 1 ? `<p class="tamanos-txt">${tamanosDe(p).length} tamaños</p>` : ''}
       <span class="ver">Ver detalle</span>
     </div>
   </article>`;
@@ -632,7 +644,15 @@ function tituloDe(p, c) {
   if (p.categoria === 'veladores') return `Velador ${p.nombre} ${c.nombre}`;
   return p.colores.length > 1 ? `${p.nombre} · ${c.nombre}` : p.nombre;
 }
-function mensajeWhatsApp(p, c) {
+function tituloCompleto(p, c, t) { return tituloDe(p, c) + (t ? ` · ${t.nombre}` : ''); }
+function mensajeWhatsApp(p, c, t) {
+  if (t) {
+    const partes = [];
+    if (p.colores.length > 1 || p.categoria === 'veladores') partes.push(c.nombre);
+    partes.push('tamaño ' + t.nombre);
+    const que = p.categoria === 'veladores' ? 'el velador ' : '';
+    return `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola! Me interesa ${que}${p.nombre} (${partes.join(', ')}) de LUMUS`);
+  }
   const que = p.categoria === 'veladores' ? 'el velador ' : 'el ';
   const nombre = p.categoria === 'veladores' ? `${p.nombre} ${c.nombre}` : (p.colores.length > 1 ? `${p.nombre} (${c.nombre})` : p.nombre);
   return `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola! Me interesa ${que}${nombre} de LUMUS`);
@@ -641,7 +661,9 @@ function mensajeWhatsApp(p, c) {
 function abrirDetalle(id, pushHistory) {
   const p = productos.find(x => x.id === id);
   if (!p) return;
-  actual = { p, ci: colorInicial(p), fi: 0 };
+  actual = { p, ci: colorInicial(p), fi: 0, ti: tamanoInicial(p) };
+  const ts = tamanosDe(p);
+  const hayMedidas = !!(p.alto || p.ancho || ts.some(t => t.alto || t.ancho));
   const panel = document.getElementById('detalle-panel');
   const variosColores = p.colores.length > 1;
 
@@ -663,15 +685,19 @@ function abrirDetalle(id, pushHistory) {
         ${p.colores.map((c, i) => `<button class="color-swatch${c.stock === false ? ' no-stock' : ''}" data-color="${i}" style="background:${fondoColor(c)}" title="${esc(c.nombre)}${c.stock === false ? ' (sin stock)' : ''}" aria-label="Color ${esc(c.nombre)}${c.stock === false ? ', sin stock' : ''}"></button>`).join('')}
         <span class="color-swatch-name" id="det-color-name"></span>
       </div>` : ''}
+      ${ts.length ? `<div class="size-selector">
+        <span class="color-selector-label">Tamaño</span>
+        ${ts.map((t, i) => `<button class="size-btn${t.stock === false ? ' no-stock' : ''}" data-size="${i}">${esc(t.nombre)}</button>`).join('')}
+      </div>` : ''}
       <p class="product-desc" id="det-desc"></p>
       ${(p.caracteristicas || []).filter(Boolean).length ? `<ul class="product-features">${p.caracteristicas.filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-      ${(p.material || p.portaFoco || p.alto || p.ancho) ? `<div class="product-detail">
+      ${(p.material || p.portaFoco || hayMedidas) ? `<div class="product-detail">
         <p class="product-detail-title">Descripción del artículo</p>
         ${p.material ? `<div class="detail-row"><span><strong>Material:</strong> ${esc(p.material)}</span></div>` : ''}
         ${p.portaFoco ? `<div class="detail-row"><span><strong>Porta foco:</strong> ${esc(p.portaFoco)}</span></div>` : ''}
-        ${(p.alto || p.ancho) ? `<table class="dimensions-table">
+        ${hayMedidas ? `<table class="dimensions-table">
           <thead><tr><th>Alto</th><th>Ancho</th></tr></thead>
-          <tbody><tr><td>${esc(p.alto || '—')}</td><td>${esc(p.ancho || '—')}</td></tr></tbody>
+          <tbody><tr><td id="det-alto">${esc(p.alto || '—')}</td><td id="det-ancho">${esc(p.ancho || '—')}</td></tr></tbody>
         </table>` : ''}
       </div>` : ''}
       <div class="product-footer">
@@ -682,6 +708,7 @@ function abrirDetalle(id, pushHistory) {
 
   panel.querySelector('#det-cerrar').addEventListener('click', cerrarDetalle);
   panel.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => elegirColor(+b.dataset.color)));
+  panel.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => { actual.ti = +b.dataset.size; actualizarVariante(); }));
   panel.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); moverFoto(+b.dataset.nav); }));
   panel.querySelector('#det-main').addEventListener('click', () => { if (fotosActuales().length) abrirLightbox(); });
 
@@ -701,7 +728,6 @@ function elegirColor(i) {
   const { p } = actual;
   const c = p.colores[i];
   actual.ci = i; actual.fi = 0;
-  document.getElementById('det-title').textContent = tituloDe(p, c);
   const desc = (c.descripcion && c.descripcion.trim()) || p.descripcion || '';
   const descEl = document.getElementById('det-desc');
   descEl.textContent = desc;
@@ -709,15 +735,7 @@ function elegirColor(i) {
   const nombreColor = document.getElementById('det-color-name');
   if (nombreColor) nombreColor.textContent = c.stock === false ? `${c.nombre} · Sin stock` : c.nombre;
   document.querySelectorAll('#detalle-panel [data-color]').forEach(b => b.classList.toggle('active', +b.dataset.color === i));
-  document.getElementById('det-price').innerHTML = tienePrecio(c)
-    ? `<span>precio: $</span>${fmt(c.precio)}`
-    : `<span>precio:</span> a consultar`;
-  const enStock = c.stock !== false;
-  document.getElementById('det-gallery').classList.toggle('out-of-stock', !enStock);
-  const btn = document.getElementById('det-consult');
-  btn.classList.toggle('disabled', !enStock);
-  btn.textContent = enStock ? 'Consultar' : 'Sin stock';
-  if (enStock) btn.href = mensajeWhatsApp(p, c); else btn.removeAttribute('href');
+  actualizarVariante();
 
   const fotos = fotosActuales();
   document.getElementById('det-thumbs').innerHTML = fotos.length > 1
@@ -728,6 +746,28 @@ function elegirColor(i) {
   document.querySelectorAll('#det-main .gallery-nav').forEach(b => b.style.display = fotos.length > 1 ? '' : 'none');
   document.getElementById('det-main').style.cursor = fotos.length ? 'zoom-in' : 'default';
   mostrarFoto(0);
+}
+
+// Título, precio, medidas, stock y WhatsApp según el color y el tamaño elegidos
+function actualizarVariante() {
+  const { p } = actual;
+  const c = p.colores[actual.ci];
+  const t = tamanosDe(p)[actual.ti];
+  document.getElementById('det-title').textContent = tituloCompleto(p, c, t);
+  document.querySelectorAll('#detalle-panel [data-size]').forEach(b => b.classList.toggle('active', +b.dataset.size === actual.ti));
+  const fuentePrecio = (t && tienePrecio(t)) ? t : c;
+  document.getElementById('det-price').innerHTML = tienePrecio(fuentePrecio)
+    ? `<span>precio: $</span>${fmt(fuentePrecio.precio)}`
+    : `<span>precio:</span> a consultar`;
+  const alto = document.getElementById('det-alto'), ancho = document.getElementById('det-ancho');
+  if (alto) alto.textContent = (t && t.alto) || p.alto || '—';
+  if (ancho) ancho.textContent = (t && t.ancho) || p.ancho || '—';
+  const enStock = c.stock !== false && (!t || t.stock !== false);
+  document.getElementById('det-gallery').classList.toggle('out-of-stock', !enStock);
+  const btn = document.getElementById('det-consult');
+  btn.classList.toggle('disabled', !enStock);
+  btn.textContent = enStock ? 'Consultar' : 'Sin stock';
+  if (enStock) btn.href = mensajeWhatsApp(p, c, t); else btn.removeAttribute('href');
 }
 
 function mostrarFoto(k) {

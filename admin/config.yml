@@ -51,6 +51,19 @@ collections:
               - { label: "Porta foco", name: portaFoco, widget: string, required: false, default: "E27. Incluye foco cálido estándar 5,5 W." }
               - { label: "Alto", name: alto, widget: string, required: false, hint: "Ej: 19 cm" }
               - { label: "Ancho", name: ancho, widget: string, required: false, hint: "Ej: 9 cm" }
+              - label: "Tamaños (opcional)"
+                name: tamanos
+                widget: list
+                required: false
+                label_singular: tamaño
+                summary: "{{fields.nombre}} · ${{fields.precio}}"
+                hint: "Solo si el producto viene en varios tamaños. El precio del tamaño reemplaza al del color. Dejalo vacío en los veladores"
+                fields:
+                  - { label: "Nombre del tamaño", name: nombre, widget: string, hint: "Ej: Pequeño" }
+                  - { label: "Alto", name: alto, widget: string, required: false, hint: "Ej: 12 cm" }
+                  - { label: "Ancho", name: ancho, widget: string, required: false, hint: "Ej: 7 cm" }
+                  - { label: "Precio (sin puntos)", name: precio, widget: number, value_type: int, required: false }
+                  - { label: "Hay stock", name: stock, widget: boolean, default: true }
               - label: Colores
                 name: colores
                 widget: list
