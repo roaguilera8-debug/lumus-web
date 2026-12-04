@@ -225,6 +225,63 @@
       "portaFoco": "",
       "nuevo": false,
       "ancho": "7,3 cm"
+    },
+    {
+      "material": "PLA, plástico biodegradable de origen vegetal, utilizado para impresión en 3D.",
+      "nombre": "Pinito led",
+      "descripcion": "Arbolitos iluminados impresos en 3d. Incluye velita led luz cálida. Ideal para decorar estanterías, muebles y tu mesa navideña.",
+      "tamanos": [
+        {
+          "stock": true,
+          "nombre": "chico",
+          "alto": "15 cm",
+          "ancho": "7 cm",
+          "precio": 7000
+        },
+        {
+          "stock": true,
+          "nombre": "mediano",
+          "alto": "17 cm",
+          "ancho": "9 cm",
+          "precio": 9000
+        },
+        {
+          "stock": true,
+          "nombre": "grande",
+          "alto": "19 cm",
+          "ancho": "9",
+          "precio": 11000
+        }
+      ],
+      "colores": [
+        {
+          "hex": "#a8322d",
+          "stock": true,
+          "nombre": "rojo",
+          "precio": 0,
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.20-1-.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.20.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.17.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.17-1-.jpeg"
+          ]
+        },
+        {
+          "hex": "#4a6b4f",
+          "stock": true,
+          "nombre": "verde",
+          "fotos": [
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.24-1-.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.24.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.18.jpeg",
+            "/fotos/whatsapp-image-2026-12-04-at-13.36.18-1-.jpeg"
+          ]
+        }
+      ],
+      "visible": true,
+      "categoria": "temporada",
+      "portaFoco": "",
+      "nuevo": false
     }
   ]
 }
